@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - AhorraYa</title>
+    <link rel="stylesheet" href="./login.css" />
+  </head>
+  <body>
+    <div class="pantalla-login">
+      <div class="lado-izquierdo">
+        <div class="decoracion-fondo">
+          <div class="circulo cl1"></div>
+          <div class="circulo cl2"></div>
+          <div class="circulo cl3"></div>
+        </div>
+        <div class="contenido-izquierdo">
+          <div class="logo-admin">
+            <span class="logo-texto">AhorraYa</span>
+          </div>
+          <h1 class="titulo-bienvenida">Panel de Control</h1>
+          <p class="subtitulo-bienvenida">
+            Gestiona y monitorea todas las interacciones de usuarios en tiempo
+            real.
+          </p>
+          <div class="estadisticas-login">
+            <div class="stat-login">
+              <span class="stat-login-numero" id="contUsuarios">0</span>
+              <span class="stat-login-etiqueta">Usuarios activos</span>
+            </div>
+            <div class="stat-login">
+              <span class="stat-login-numero" id="contBusquedas">0</span>
+              <span class="stat-login-etiqueta">Busquedas hoy</span>
+            </div>
+            <div class="stat-login">
+              <span class="stat-login-numero" id="contAhorro">0</span>
+              <span class="stat-login-etiqueta">Ahorro generado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lado-derecho">
+        <div class="tarjeta-login">
+          <div class="cabecera-login">
+            <h2 class="titulo-login">Acceso Administrativo</h2>
+            <p class="subtitulo-login">Solo para superusuarios autorizados</p>
+          </div>
+          <div class="alerta-error" id="alertaError"></div>
+          <form id="formularioLogin">
+            <div class="grupo-campo">
+              <label class="etiqueta-campo" for="usuario">USUARIO</label>
+              <div class="campo-icono">
+                <input
+                  class="campo-entrada"
+                  type="text"
+                  id="usuario"
+                  placeholder="superadmin"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grupo-campo">
+              <label class="etiqueta-campo" for="contrasena">CONTRASENA</label>
+              <div class="campo-icono">
+                <input
+                  class="campo-entrada"
+                  type="password"
+                  id="contrasena"
+                  placeholder="Ingresa tu contrasena"
+                  required
+                />
+                <button type="button" class="boton-ver" id="botonVer">
+                  Ver
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="boton-ingresar" id="botonIngresar">
+              <span id="textoBoton">Ingresar al panel</span>
+              <span id="cargandoBoton" class="cargando" style="display: none"
+                >Verificando...</span
+              >
+            </button>
+          </form>
+          <div class="credenciales-demo">
+            <p>Credenciales de acceso:</p>
+            <p>
+              Usuario: <strong>admin</strong> - Contrasena:
+              <strong>ahorraya2026</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./login.js"></script>
+  </body>
+</html>

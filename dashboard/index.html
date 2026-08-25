@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - AhorraYa</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <aside class="barra-lateral" id="barraLateral">
+      <div class="cabecera-lateral">
+        <div class="logo-lateral">
+          <span class="logo-lateral-texto">AhorraYa</span>
+        </div>
+        <span class="etiqueta-admin">SUPERADMIN</span>
+      </div>
+
+      <nav class="menu-lateral">
+        <a href="#" class="item-menu activo" data-seccion="resumen">
+          <span>Resumen</span>
+        </a>
+        <a href="#" class="item-menu" data-seccion="usuarios">
+          <span>Usuarios</span>
+        </a>
+        <a href="#" class="item-menu" data-seccion="busquedas">
+          <span>Busquedas</span>
+        </a>
+        <a href="#" class="item-menu" data-seccion="productos">
+          <span>Productos</span>
+        </a>
+        <a href="#" class="item-menu" data-seccion="supermercados">
+          <span>Supermercados</span>
+        </a>
+        <a href="#" class="item-menu" data-seccion="actividad">
+          <span>Actividad en vivo</span>
+        </a>
+      </nav>
+
+      <div class="pie-lateral">
+        <div class="info-admin">
+          <div>
+            <div class="nombre-admin" id="nombreAdmin">admin</div>
+            <div class="rol-admin">Superusuario</div>
+          </div>
+        </div>
+        <button class="boton-salir" id="botonSalir">Cerrar sesion</button>
+      </div>
+    </aside>
+
+    <main class="contenido-principal">
+      <header class="barra-superior">
+        <div class="titulo-pagina" id="tituloPagina">Resumen General</div>
+        <div class="controles-superiores">
+          <div class="indicador-vivo">
+            <span class="punto-vivo"></span>
+            <span>En vivo</span>
+          </div>
+          <div class="reloj" id="reloj"></div>
+          <button class="boton-actualizar" id="botonActualizar">
+            Actualizar
+          </button>
+        </div>
+      </header>
+
+      <div class="area-contenido">
+        <section class="seccion-panel activa" id="seccion-resumen">
+          <div class="cuadricula-metricas" id="cuadriculaMetricas"></div>
+          <div class="fila-graficas">
+            <div class="tarjeta-panel grafica-grande">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">Usuarios activos por hora (hoy)</h3>
+                <span class="subtitulo-tarjeta"
+                  >Ultima actualizacion hace 2 min</span
+                >
+              </div>
+              <div class="contenedor-grafica" id="graficaUsuarios"></div>
+            </div>
+            <div class="tarjeta-panel grafica-pequena">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">Ciudades principales</h3>
+              </div>
+              <div class="lista-ciudades" id="listaCiudades"></div>
+            </div>
+          </div>
+          <div class="fila-graficas">
+            <div class="tarjeta-panel grafica-grande">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">
+                  Busquedas por dia (ultimos 7 dias)
+                </h3>
+              </div>
+              <div class="contenedor-grafica" id="graficaBusquedas"></div>
+            </div>
+            <div class="tarjeta-panel grafica-pequena">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">Supermercados mas consultados</h3>
+              </div>
+              <div
+                class="lista-supermercados-stat"
+                id="listaSupermercadosStat"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="seccion-panel" id="seccion-usuarios">
+          <div class="tarjeta-panel">
+            <div class="cabecera-tarjeta">
+              <h3 class="titulo-tarjeta">Usuarios registrados recientes</h3>
+              <span class="subtitulo-tarjeta">Ultimos 20 registros</span>
+            </div>
+            <div class="contenedor-tabla">
+              <table class="tabla-datos">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Ciudad</th>
+                    <th>Registro</th>
+                    <th>Busquedas</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaUsuarios"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="seccion-panel" id="seccion-busquedas">
+          <div class="tarjeta-panel">
+            <div class="cabecera-tarjeta">
+              <h3 class="titulo-tarjeta">Productos mas buscados hoy</h3>
+            </div>
+            <div class="lista-busquedas" id="listaBusquedas"></div>
+          </div>
+        </section>
+
+        <section class="seccion-panel" id="seccion-productos">
+          <div class="tarjeta-panel" style="margin-bottom: 1.5rem">
+            <div class="cabecera-tarjeta">
+              <h3 class="titulo-tarjeta" id="tituloFormularioProducto">
+                Agregar producto
+              </h3>
+            </div>
+            <form id="formularioProducto" class="formulario-producto">
+              <input type="hidden" id="productoId" value="" />
+              <div class="campo-formulario">
+                <label for="productoNombre">Nombre</label>
+                <input type="text" id="productoNombre" required />
+              </div>
+              <div class="campo-formulario">
+                <label for="productoPrecioMin">Precio minimo</label>
+                <input type="number" id="productoPrecioMin" min="0" required />
+              </div>
+              <div class="campo-formulario">
+                <label for="productoPrecioMax">Precio maximo</label>
+                <input type="number" id="productoPrecioMax" min="0" required />
+              </div>
+              <div class="campo-formulario">
+                <label for="productoSupermercado"
+                  >Supermercado mas barato</label
+                >
+                <input type="text" id="productoSupermercado" required />
+              </div>
+              <div class="acciones-formulario">
+                <button
+                  type="submit"
+                  class="boton-actualizar"
+                  id="botonGuardarProducto"
+                >
+                  Agregar producto
+                </button>
+                <button
+                  type="button"
+                  class="boton-cancelar"
+                  id="botonCancelarProducto"
+                  style="display: none"
+                >
+                  Cancelar edicion
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="tarjeta-panel">
+            <div class="cabecera-tarjeta">
+              <h3 class="titulo-tarjeta">
+                Productos con mayor variacion de precio
+              </h3>
+            </div>
+            <div class="contenedor-tabla">
+              <table class="tabla-datos">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Precio minimo</th>
+                    <th>Precio maximo</th>
+                    <th>Diferencia</th>
+                    <th>Supermercado mas barato</th>
+                    <th>Veces buscado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaProductos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="seccion-panel" id="seccion-supermercados">
+          <div
+            class="cuadricula-supermercados"
+            id="cuadriculaSupermercados"
+          ></div>
+        </section>
+
+        <section class="seccion-panel" id="seccion-actividad">
+          <div class="fila-graficas">
+            <div class="tarjeta-panel" style="flex: 2">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">Actividad en tiempo real</h3>
+                <span class="indicador-vivo"
+                  ><span class="punto-vivo"></span> Actualizando cada 3s</span
+                >
+              </div>
+              <div class="feed-actividad" id="feedActividad"></div>
+            </div>
+            <div class="tarjeta-panel" style="flex: 1">
+              <div class="cabecera-tarjeta">
+                <h3 class="titulo-tarjeta">Metricas en vivo</h3>
+              </div>
+              <div class="metricas-vivo" id="metricasVivo"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
